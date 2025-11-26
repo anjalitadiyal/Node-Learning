@@ -10,7 +10,3 @@ router.get("/getUsers", userController.getUsers);
 
 
  module.exports=router;
-
-
-
- 

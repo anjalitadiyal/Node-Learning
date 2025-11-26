@@ -191,11 +191,6 @@
 
 
 
-
-
-
-
-
 const express = require("express");
 
 //importing the Mongoose library, which connects your server to your database (MongoDB Atlas) or (the special tool that lets your Node.js server talk to MongoDB)..
@@ -204,6 +199,13 @@ const app = express();
 
 //Middleware to parse JSON requests
 app.use(express.json());
+
+
+//Import Global Rate Limiter
+const {globalLimiter} =  require("./middleWare/rateLimiter")
+
+// Apply Global Rate Limiter to ALL routes
+app.use(globalLimiter);
 
 //Import your routes
 const userRoutes = require("./routes/userRoutes")
