@@ -195,10 +195,26 @@ const express = require("express");
 
 //importing the Mongoose library, which connects your server to your database (MongoDB Atlas) or (the special tool that lets your Node.js server talk to MongoDB)..
 const mongoose = require("mongoose");
+
+
+const cors = require ("cors");
 const app = express();
 
 //Middleware to parse JSON requests
 app.use(express.json());
+
+//cors middlewear define here 
+//Development (current)
+app.use(cors());
+
+
+// Production (Future)
+// app.use(
+//   cors({
+//     origin: "https://myapp.com"
+//   })
+// );
+
 
 
 //Import Global Rate Limiter
