@@ -68,10 +68,18 @@ exports.createUser = async (req, res) => {
 
 //GET - fetch all users
 exports.getUsers = async (req, res) => {
+  let isCancelled = false;
+  req.on("aborted", () => {
+    isCancelled = true;
+    console.log("Request aborted by client")
+  })
   try {
     const users = await User.find().select("-password");
+    await new Promise(resolve => setTimeout(resolve, 10000)); //just add 
+    if (isCancelled) return;
     res.status(200).json(users);
   } catch (error) {
+    if (isCancelled) return
     res.status(500).json({
       message: "Error fetching users",
       error: error.message,
