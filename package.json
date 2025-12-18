@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "main": "index.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1",
+    "test": "set NODE_ENV=test && jest",
     "start": "node index.js"
   },
   "keywords": [],
@@ -12,11 +12,22 @@
   "description": "",
   "dependencies": {
     "bcryptjs": "^3.0.3",
+    "compression": "^1.8.1",
     "cors": "^2.8.5",
     "express": "^5.1.0",
     "express-rate-limit": "^8.2.1",
     "mongoose": "^8.19.3",
     "rate-limit-redis": "^4.3.0",
     "redis": "^5.10.0"
+  },
+  "devDependencies": {
+    "jest": "^30.2.0",
+    "supertest": "^7.1.4"
+  },
+"jest": {
+  "setupFilesAfterEnv": [
+    "<rootDir>/_tests_/setup.js"
+  ]
+
   }
 }

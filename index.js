@@ -190,15 +190,18 @@
 
 
 
-
+const compression = require("compression")
 const express = require("express");
 
 //importing the Mongoose library, which connects your server to your database (MongoDB Atlas) or (the special tool that lets your Node.js server talk to MongoDB)..
 const mongoose = require("mongoose");
 
 
-const cors = require ("cors");
+const cors = require("cors");
 const app = express();
+
+//enable gzip compression
+app.use(compression({ threshold: 0 }))
 
 //Middleware to parse JSON requests
 app.use(express.json());
@@ -218,7 +221,7 @@ app.use(cors());
 
 
 //Import Global Rate Limiter
-const {globalLimiter} =  require("./middleWare/rateLimiter")
+const { globalLimiter } = require("./middleWare/rateLimiter")
 
 // Apply Global Rate Limiter to ALL routes
 app.use(globalLimiter);
@@ -232,10 +235,13 @@ const paymentRoutes = require("./routes/paymentRoutes");
 
 
 //Connect to MongoDB Atlas
-mongoose
-  .connect("mongodb+srv://test:test123@test.t67lwqo.mongodb.net/?appName=Test")
-  .then(() => console.log("connected to MongoDB Atlas"))
-  .catch((err) => console.error("MongoDB connection error:", err));
+if (process.env.NODE_ENV !== "test") {
+  mongoose
+    .connect("mongodb+srv://test:test123@test.t67lwqo.mongodb.net/?appName=Test")
+    .then(() => console.log("connected to MongoDB Atlas"))
+    .catch((err) => console.error("MongoDB connection error:", err));
+}
+
 
 
 
@@ -245,4 +251,12 @@ app.use("/products", productRoutes);
 app.use("/orders", orderRoutes);
 app.use("/payments", paymentRoutes);
 
-app.listen(3000)
+
+//export app for testing
+module.exports = app;
+
+if (require.main === module) {
+  app.listen(3000, () => {
+    console.log("Server is running on port 3000");
+  });
+}
